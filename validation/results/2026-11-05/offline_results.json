@@ -1,0 +1,1815 @@
+{
+  "executed_at_utc": "2026-11-05T11:32:43.124933+00:00",
+  "evidence_class": "NEW_RETROSPECTIVE_RESUBMISSION_VALIDATION",
+  "checks": [
+    {
+      "check": "manifest_size_and_unique_ids",
+      "status": "PASS",
+      "detail": 60
+    },
+    {
+      "check": "manifest_order_1_to_60",
+      "status": "PASS",
+      "detail": "accepted manifest run_order"
+    },
+    {
+      "check": "saved_summary_identity",
+      "status": "PASS",
+      "detail": "one summary per accepted run"
+    },
+    {
+      "check": "ten_balanced_blocks",
+      "status": "PASS",
+      "detail": {
+        "1": [
+          "P30",
+          "H115",
+          "H100",
+          "H50",
+          "G30",
+          "F30"
+        ],
+        "2": [
+          "P30",
+          "F30",
+          "H50",
+          "G30",
+          "H115",
+          "H100"
+        ],
+        "3": [
+          "P30",
+          "G30",
+          "H100",
+          "H50",
+          "F30",
+          "H115"
+        ],
+        "4": [
+          "H100",
+          "P30",
+          "G30",
+          "H115",
+          "F30",
+          "H50"
+        ],
+        "5": [
+          "P30",
+          "G30",
+          "H115",
+          "F30",
+          "H100",
+          "H50"
+        ],
+        "6": [
+          "G30",
+          "F30",
+          "P30",
+          "H50",
+          "H100",
+          "H115"
+        ],
+        "7": [
+          "G30",
+          "H50",
+          "P30",
+          "H100",
+          "F30",
+          "H115"
+        ],
+        "8": [
+          "P30",
+          "F30",
+          "H100",
+          "G30",
+          "H50",
+          "H115"
+        ],
+        "9": [
+          "G30",
+          "H100",
+          "H50",
+          "F30",
+          "P30",
+          "H115"
+        ],
+        "10": [
+          "H50",
+          "G30",
+          "F30",
+          "P30",
+          "H115",
+          "H100"
+        ]
+      }
+    },
+    {
+      "check": "identity_parameters_and_schedule",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "check": "independent_series_integrity",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "check": "saved_lat95_mean_ms",
+      "status": "PASS",
+      "detail": {
+        "matched_runs": 60,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "saved_slo_violation_rate",
+      "status": "PASS",
+      "detail": {
+        "matched_runs": 60,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "saved_replica_seconds",
+      "status": "PASS",
+      "detail": {
+        "matched_runs": 60,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "saved_scale_changes",
+      "status": "PASS",
+      "detail": {
+        "matched_runs": 60,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "lifecycle_no_observed_restarts",
+      "status": "PASS",
+      "detail": {
+        "files": 60,
+        "violations": {}
+      }
+    },
+    {
+      "check": "agent_decision_oracle",
+      "status": "PASS",
+      "detail": {
+        "runs": 30,
+        "events_checked": 1790,
+        "mismatches": 0
+      }
+    },
+    {
+      "check": "agent_directional_cooldowns",
+      "status": "PASS",
+      "detail": "integer timestamp tolerance: 1 second"
+    },
+    {
+      "check": "agent_applied_targets_observed",
+      "status": "PASS",
+      "detail": "spec replicas within [-10,+30] seconds of applied event"
+    },
+    {
+      "check": "agent_end_of_window_target_confirmation",
+      "status": "BLOCKED",
+      "detail": {
+        "20260710T180037_spike_F30_rep6": [
+          {
+            "line": 66,
+            "ts": "2026-07-10T18:13:03Z",
+            "target": 5,
+            "last_spec_sample_epoch": 1783707176.0
+          }
+        ]
+      }
+    },
+    {
+      "check": "saved_arm_summaries",
+      "status": "PASS",
+      "detail": {
+        "comparisons": 144,
+        "rounding_tolerance": 0.001,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "saved_configuration_invariants",
+      "status": "PASS",
+      "detail": "six formal configurations, bounds, target selection, cooldowns and shared model/guard invariants match"
+    },
+    {
+      "check": "original18_subset_of60",
+      "status": "PASS",
+      "detail": "18 + 12 + 30 = 60; matching saved run IDs"
+    },
+    {
+      "check": "archived_smoke_detects_injected_restart",
+      "status": "PASS",
+      "detail": {
+        "sub_test_a_pod_lifecycle.jsonl": {
+          "roles": {
+            "workload": {
+              "ticks": 57,
+              "distinct_uids": 6,
+              "empty_observations": 0
+            }
+          },
+          "restart_violations": []
+        },
+        "sub_test_b_pod_lifecycle.jsonl": {
+          "roles": {
+            "workload": {
+              "ticks": 52,
+              "distinct_uids": 1,
+              "empty_observations": 0
+            }
+          },
+          "restart_violations": [
+            {
+              "role": "workload",
+              "uid": "2aecd4e0-94c1-4a03-99d8-d64da541e2aa",
+              "baseline": 1,
+              "maximum": 2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "run_count": 60,
+  "agent_logs": {
+    "20260710T061210_spike_P30_rep1": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "floor": 3,
+        "reactive": 57,
+        "spike": 2,
+        "cpu": 3
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T065714_spike_G30_rep1": {
+      "events": 64,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 59,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "predict": 19,
+        "reactive": 40,
+        "spike": 2,
+        "cpu": 2,
+        "floor": 1
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T070828_spike_F30_rep1": {
+      "events": 64,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 59,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "floor": 2,
+        "reactive": 55,
+        "spike": 3,
+        "cpu": 4
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T072000_spike_P30_rep2": {
+      "events": 64,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 59,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "floor": 2,
+        "reactive": 56,
+        "spike": 3,
+        "cpu": 3
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T073156_spike_F30_rep2": {
+      "events": 64,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 59,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "reactive": 58,
+        "spike": 2,
+        "cpu": 3,
+        "floor": 1
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T075512_spike_G30_rep2": {
+      "events": 64,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 59,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "predict": 18,
+        "reactive": 40,
+        "spike": 2,
+        "cpu": 3,
+        "floor": 1
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T082859_spike_P30_rep3": {
+      "events": 64,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 59,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "floor": 2,
+        "reactive": 59,
+        "spike": 1,
+        "cpu": 2
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T084014_spike_G30_rep3": {
+      "events": 63,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 58,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "reactive": 40,
+        "predict": 18,
+        "spike": 3,
+        "cpu": 2
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T091450_spike_F30_rep3": {
+      "events": 64,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 59,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "floor": 2,
+        "reactive": 56,
+        "spike": 3,
+        "cpu": 3
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T144928_spike_P30_rep4": {
+      "events": 64,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 59,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "reactive": 58,
+        "spike": 2,
+        "cpu": 3,
+        "floor": 1
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T150054_spike_G30_rep4": {
+      "events": 64,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 59,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "predict": 20,
+        "reactive": 39,
+        "spike": 2,
+        "cpu": 2,
+        "floor": 1
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T152358_spike_F30_rep4": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 5,
+      "winning_candidates": {
+        "floor": 3,
+        "reactive": 41,
+        "cpu": 11,
+        "spike": 5,
+        "latency": 5
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 5,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T154637_spike_P30_rep5": {
+      "events": 64,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 59,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "floor": 2,
+        "reactive": 50,
+        "cpu": 11,
+        "spike": 1
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T155753_spike_G30_rep5": {
+      "events": 64,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 59,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "reactive": 37,
+        "predict": 19,
+        "spike": 4,
+        "cpu": 3,
+        "floor": 1
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T162053_spike_F30_rep5": {
+      "events": 64,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 59,
+      "decision_mismatches": [],
+      "applied_events": 5,
+      "winning_candidates": {
+        "reactive": 25,
+        "cpu": 7,
+        "spike": 7,
+        "latency": 24,
+        "floor": 1
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 5,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T174843_spike_G30_rep6": {
+      "events": 66,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 61,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "predict": 18,
+        "reactive": 15,
+        "cpu": 11,
+        "spike": 2,
+        "latency": 20
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T180037_spike_F30_rep6": {
+      "events": 66,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 61,
+      "decision_mismatches": [],
+      "applied_events": 5,
+      "winning_candidates": {
+        "reactive": 57,
+        "cpu": 5,
+        "spike": 1,
+        "floor": 3
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [
+        {
+          "line": 66,
+          "ts": "2026-07-10T18:13:03Z",
+          "target": 5,
+          "last_spec_sample_epoch": 1783707176.0
+        }
+      ],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T181306_spike_P30_rep6": {
+      "events": 66,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 61,
+      "decision_mismatches": [],
+      "applied_events": 4,
+      "winning_candidates": {
+        "reactive": 54,
+        "spike": 2,
+        "cpu": 3,
+        "latency": 7
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 4,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T213340_spike_G30_rep7": {
+      "events": 66,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 61,
+      "decision_mismatches": [],
+      "applied_events": 6,
+      "winning_candidates": {
+        "predict": 24,
+        "reactive": 35,
+        "spike": 5,
+        "cpu": 1,
+        "floor": 1
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 6,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T223640_spike_P30_rep7": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 5,
+      "winning_candidates": {
+        "reactive": 59,
+        "spike": 2,
+        "cpu": 1,
+        "floor": 3
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 5,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260710T225937_spike_F30_rep7": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 5,
+      "winning_candidates": {
+        "reactive": 60,
+        "spike": 2,
+        "cpu": 1,
+        "floor": 2
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 5,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260711T001047_spike_P30_rep8": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 5,
+      "winning_candidates": {
+        "reactive": 61,
+        "spike": 1,
+        "cpu": 1,
+        "floor": 2
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 5,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260711T002215_spike_F30_rep8": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 5,
+      "winning_candidates": {
+        "reactive": 59,
+        "spike": 3,
+        "cpu": 1,
+        "floor": 2
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 5,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260711T004535_spike_G30_rep8": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 6,
+      "winning_candidates": {
+        "predict": 19,
+        "reactive": 38,
+        "spike": 6,
+        "cpu": 1,
+        "floor": 1
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 6,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260711T013128_spike_G30_rep9": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 6,
+      "winning_candidates": {
+        "reactive": 39,
+        "predict": 22,
+        "spike": 2,
+        "cpu": 1,
+        "floor": 1
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 6,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260711T020604_spike_F30_rep9": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 5,
+      "winning_candidates": {
+        "reactive": 59,
+        "spike": 2,
+        "cpu": 2,
+        "floor": 2
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 5,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260711T021732_spike_P30_rep9": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 5,
+      "winning_candidates": {
+        "reactive": 56,
+        "spike": 5,
+        "cpu": 2,
+        "floor": 2
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 5,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260711T041830_spike_G30_rep10": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 5,
+      "winning_candidates": {
+        "reactive": 37,
+        "predict": 22,
+        "spike": 2,
+        "cpu": 2,
+        "floor": 2
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 5,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260711T042958_spike_F30_rep10": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 5,
+      "winning_candidates": {
+        "reactive": 60,
+        "spike": 2,
+        "cpu": 1,
+        "floor": 2
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 5,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    },
+    "20260711T044145_spike_P30_rep10": {
+      "events": 65,
+      "parse_error_lines": [],
+      "history_warmup_excluded": 5,
+      "oracle_checked_events": 60,
+      "decision_mismatches": [],
+      "applied_events": 5,
+      "winning_candidates": {
+        "reactive": 61,
+        "spike": 1,
+        "cpu": 1,
+        "floor": 2
+      },
+      "cooldown_violations": [],
+      "applied_targets_observed_within_minus10_plus30_seconds": 5,
+      "targets_not_observed_in_tolerance": [],
+      "targets_unverifiable_due_to_window_end": [],
+      "limitation": "Fixed recorded inputs; first five cycles excluded from numerical replay because pre-log history is unavailable. Target observations are consistency checks, not proof of causality or readiness."
+    }
+  },
+  "lifecycle_logs": {
+    "20260710T061210_spike_P30_rep1": {
+      "roles": {
+        "agent": {
+          "ticks": 99,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 99,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T062327_spike_H115_rep1": {
+      "roles": {
+        "workload": {
+          "ticks": 102,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T063440_spike_H100_rep1": {
+      "roles": {
+        "workload": {
+          "ticks": 103,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T064555_spike_H50_rep1": {
+      "roles": {
+        "workload": {
+          "ticks": 102,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T065714_spike_G30_rep1": {
+      "roles": {
+        "agent": {
+          "ticks": 100,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 100,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T070828_spike_F30_rep1": {
+      "roles": {
+        "agent": {
+          "ticks": 99,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 99,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T072000_spike_P30_rep2": {
+      "roles": {
+        "agent": {
+          "ticks": 100,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 100,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T073156_spike_F30_rep2": {
+      "roles": {
+        "agent": {
+          "ticks": 101,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 101,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T074359_spike_H50_rep2": {
+      "roles": {
+        "workload": {
+          "ticks": 103,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T075512_spike_G30_rep2": {
+      "roles": {
+        "agent": {
+          "ticks": 99,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 99,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T080628_spike_H115_rep2": {
+      "roles": {
+        "workload": {
+          "ticks": 101,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T081743_spike_H100_rep2": {
+      "roles": {
+        "workload": {
+          "ticks": 103,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T082859_spike_P30_rep3": {
+      "roles": {
+        "agent": {
+          "ticks": 101,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 101,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T084014_spike_G30_rep3": {
+      "roles": {
+        "agent": {
+          "ticks": 99,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 99,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T085214_spike_H100_rep3": {
+      "roles": {
+        "workload": {
+          "ticks": 103,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T090332_spike_H50_rep3": {
+      "roles": {
+        "workload": {
+          "ticks": 102,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T091450_spike_F30_rep3": {
+      "roles": {
+        "agent": {
+          "ticks": 98,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 98,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T092609_spike_H115_rep3": {
+      "roles": {
+        "workload": {
+          "ticks": 101,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T143810_spike_H100_rep4": {
+      "roles": {
+        "workload": {
+          "ticks": 100,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T144928_spike_P30_rep4": {
+      "roles": {
+        "agent": {
+          "ticks": 95,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 95,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T150054_spike_G30_rep4": {
+      "roles": {
+        "agent": {
+          "ticks": 95,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 95,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T151242_spike_H115_rep4": {
+      "roles": {
+        "workload": {
+          "ticks": 102,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T152358_spike_F30_rep4": {
+      "roles": {
+        "agent": {
+          "ticks": 88,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 88,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T153518_spike_H50_rep4": {
+      "roles": {
+        "workload": {
+          "ticks": 97,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T154637_spike_P30_rep5": {
+      "roles": {
+        "agent": {
+          "ticks": 94,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 94,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T155753_spike_G30_rep5": {
+      "roles": {
+        "agent": {
+          "ticks": 93,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 93,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T160929_spike_H115_rep5": {
+      "roles": {
+        "workload": {
+          "ticks": 103,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T162053_spike_F30_rep5": {
+      "roles": {
+        "agent": {
+          "ticks": 81,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 81,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T163222_spike_H100_rep5": {
+      "roles": {
+        "workload": {
+          "ticks": 98,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T164342_spike_H50_rep5": {
+      "roles": {
+        "workload": {
+          "ticks": 100,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T174843_spike_G30_rep6": {
+      "roles": {
+        "agent": {
+          "ticks": 41,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 41,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T180037_spike_F30_rep6": {
+      "roles": {
+        "agent": {
+          "ticks": 45,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 45,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T181306_spike_P30_rep6": {
+      "roles": {
+        "agent": {
+          "ticks": 45,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 45,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T182536_spike_H50_rep6": {
+      "roles": {
+        "workload": {
+          "ticks": 44,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T183721_spike_H100_rep6": {
+      "roles": {
+        "workload": {
+          "ticks": 44,
+          "distinct_uids": 5,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T184913_spike_H115_rep6": {
+      "roles": {
+        "workload": {
+          "ticks": 43,
+          "distinct_uids": 4,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T213340_spike_G30_rep7": {
+      "roles": {
+        "agent": {
+          "ticks": 42,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 42,
+          "distinct_uids": 7,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T222508_spike_H50_rep7": {
+      "roles": {
+        "workload": {
+          "ticks": 58,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T223640_spike_P30_rep7": {
+      "roles": {
+        "agent": {
+          "ticks": 57,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 57,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T224806_spike_H100_rep7": {
+      "roles": {
+        "workload": {
+          "ticks": 58,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T225937_spike_F30_rep7": {
+      "roles": {
+        "agent": {
+          "ticks": 57,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 57,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260710T231104_spike_H115_rep7": {
+      "roles": {
+        "workload": {
+          "ticks": 58,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T001047_spike_P30_rep8": {
+      "roles": {
+        "agent": {
+          "ticks": 57,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 57,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T002215_spike_F30_rep8": {
+      "roles": {
+        "agent": {
+          "ticks": 57,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 57,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T003402_spike_H100_rep8": {
+      "roles": {
+        "workload": {
+          "ticks": 58,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T004535_spike_G30_rep8": {
+      "roles": {
+        "agent": {
+          "ticks": 57,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 57,
+          "distinct_uids": 7,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T005703_spike_H50_rep8": {
+      "roles": {
+        "workload": {
+          "ticks": 58,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T010836_spike_H115_rep8": {
+      "roles": {
+        "workload": {
+          "ticks": 58,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T013128_spike_G30_rep9": {
+      "roles": {
+        "agent": {
+          "ticks": 57,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 57,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T014257_spike_H100_rep9": {
+      "roles": {
+        "workload": {
+          "ticks": 58,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T015430_spike_H50_rep9": {
+      "roles": {
+        "workload": {
+          "ticks": 58,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T020604_spike_F30_rep9": {
+      "roles": {
+        "agent": {
+          "ticks": 57,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 57,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T021732_spike_P30_rep9": {
+      "roles": {
+        "agent": {
+          "ticks": 57,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 57,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T022919_spike_H115_rep9": {
+      "roles": {
+        "workload": {
+          "ticks": 58,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T040706_spike_H50_rep10": {
+      "roles": {
+        "workload": {
+          "ticks": 57,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T041830_spike_G30_rep10": {
+      "roles": {
+        "agent": {
+          "ticks": 57,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 57,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T042958_spike_F30_rep10": {
+      "roles": {
+        "agent": {
+          "ticks": 57,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 57,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T044145_spike_P30_rep10": {
+      "roles": {
+        "agent": {
+          "ticks": 57,
+          "distinct_uids": 1,
+          "empty_observations": 0
+        },
+        "workload": {
+          "ticks": 57,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T045350_spike_H115_rep10": {
+      "roles": {
+        "workload": {
+          "ticks": 58,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    },
+    "20260711T050523_spike_H100_rep10": {
+      "roles": {
+        "workload": {
+          "ticks": 58,
+          "distinct_uids": 6,
+          "empty_observations": 0
+        }
+      },
+      "restart_violations": []
+    }
+  },
+  "recovery": [
+    {
+      "run_id": "20260710T213340_spike_G30_rep7",
+      "resolver": {
+        "run_id": "20260710T213340_spike_G30_rep7",
+        "original_validity": "invalid_needs_review",
+        "effective_data_status": "VALID_AFTER_HISTORICAL_METRICS_REEXPORT",
+        "metrics_source": "recovered",
+        "eligible_for_primary_analysis": true
+      },
+      "manifest": "results\\core6_v1\\raw_batch2_20260710\\incremental_blocks_6_10\\20260710T213340_spike_G30_rep7\\adjudication_manifest.json",
+      "original_export_rows": 0,
+      "selected_export_sha256": "22cd636906a69955088f1ff7ba15e5ae102d5b973443613e74e197001f7b07d6",
+      "saved_recovery_qc": {
+        "run_id": "20260710T213340_spike_G30_rep7",
+        "window": {
+          "t_start": "2026-07-10T21:34:22Z",
+          "t_end": "2026-07-10T21:45:21Z",
+          "step": "10s"
+        },
+        "condition_1_exact_window_used": true,
+        "condition_2_unmodified_query_catalogue": true,
+        "condition_4_5_all_metrics_present": {
+          "missing_metrics": [],
+          "row_counts": {
+            "replicas_status": 132,
+            "replicas_spec": 132,
+            "cpu_cores": 388,
+            "cpu_utilisation": 386,
+            "mem_mib": 397,
+            "rps": 66,
+            "lat50_ms": 65,
+            "lat95_ms": 65,
+            "lat99_ms": 65,
+            "inflight": 132
+          },
+          "ok": true
+        },
+        "condition_3_check_metrics_csv_complete": {
+          "ok": true,
+          "reason": ""
+        },
+        "condition_6_time_coverage": {
+          "t_start_epoch": 1783719262.0,
+          "t_end_epoch": 1783719921.0,
+          "min_sample_ts": 1783719262.0,
+          "max_sample_ts": 1783719912.0,
+          "start_gap_seconds": 0.0,
+          "end_gap_seconds": 9.0,
+          "ok": true
+        },
+        "condition_7_no_gap_over_30s": {
+          "ok": true,
+          "reason": ""
+        },
+        "condition_8_labels": {
+          "replicas_status_labels": [
+            "deployment=workload-cloud",
+            "deployment=workload-edge"
+          ],
+          "replicas_spec_labels": [
+            "deployment=workload-cloud",
+            "deployment=workload-edge"
+          ],
+          "cpu_cores_pod_labels": [
+            "pod=workload-cloud-6f545f89ff-9hvzm",
+            "pod=workload-cloud-6f545f89ff-9k5kt",
+            "pod=workload-cloud-6f545f89ff-r28zz",
+            "pod=workload-cloud-6f545f89ff-tl9wt",
+            "pod=workload-cloud-6f545f89ff-w4tp5",
+            "pod=workload-cloud-6f545f89ff-w6g8w",
+            "pod=workload-edge-7b875fd8c6-pxwvc"
+          ],
+          "rps_labels": [
+            "tier=cloud"
+          ],
+          "lat95_ms_labels": [
+            "tier=cloud"
+          ],
+          "inflight_labels": [
+            "tier=cloud",
+            "tier=edge"
+          ],
+          "deployment_label_ok": true,
+          "tier_label_ok": true,
+          "note": "export-metrics.py queries are namespace-wide by design (matches every prior successful run, e.g. block6) -- edge-tier/edge-deployment labels are expected to co-occur, not a defect. Presence (not exclusivity) of workload-cloud/tier=cloud is the correct check.",
+          "pod_lifecycle_cross_check": {
+            "pods_observed_in_original_pod_lifecycle_jsonl": [
+              "workload-cloud-6f545f89ff-9hvzm",
+              "workload-cloud-6f545f89ff-9k5kt",
+              "workload-cloud-6f545f89ff-r28zz",
+              "workload-cloud-6f545f89ff-tl9wt",
+              "workload-cloud-6f545f89ff-w4tp5",
+              "workload-cloud-6f545f89ff-w6g8w",
+              "workload-cloud-6f545f89ff-zg8ng"
+            ],
+            "pods_present_in_recovered_cpu_cores_metric": [
+              "workload-cloud-6f545f89ff-9hvzm",
+              "workload-cloud-6f545f89ff-9k5kt",
+              "workload-cloud-6f545f89ff-r28zz",
+              "workload-cloud-6f545f89ff-tl9wt",
+              "workload-cloud-6f545f89ff-w4tp5",
+              "workload-cloud-6f545f89ff-w6g8w"
+            ],
+            "pods_in_lifecycle_but_missing_from_cpu_metric": [
+              "workload-cloud-6f545f89ff-zg8ng"
+            ],
+            "explanation": "cpu_cores uses rate(...[1m]); a pod alive for well under 1 minute (e.g. a brief agent scale-up/down blip) can be captured by the pod-lifecycle poller but produce no rate() sample. This is an expected Prometheus rate-window artifact, not evidence of a data gap."
+          }
+        },
+        "condition_9_source": "all rows written directly from live Prometheus query_range HTTP responses via unmodified export-metrics.py; no manual/interpolated/constant values",
+        "all_conditions_ok": true,
+        "condition_8_ok": true,
+        "verdict": "RECOVERY_COMPLETE_AND_QC_PASS",
+        "supplementary_non_prometheus_qc": {
+          "workload_pod_violations_check": {
+            "ok": true,
+            "violations": [],
+            "source": "existing pod_lifecycle.jsonl from the original run, LifecycleTracker.check_validity() unmodified"
+          },
+          "agent_policy_match_check": {
+            "note": "Not re-derivable now (orchestration-agent is scaled to 0 as part of clean-baseline restoration; live re-query would reflect current state, not the state during the run). The original runs own execution log already recorded \"Selecting policy policies/ablation_g30.yaml\" / \"Arm G30 (guarded predictive, cooldown 30s) active\" before k6 started, matching qc_checks.EXPECTED_AGENT_POLICY[\"G30\"]. Not independently re-verified via a fresh kubectl query in this recovery pass."
+          }
+        }
+      },
+      "referenced_documents": {
+        "plan": {
+          "declared_path": "block7_g30_recovery_plan.md",
+          "found_basename_anywhere": false
+        },
+        "adjudication": {
+          "declared_path": "block7_g30_recovery_decision.md",
+          "found_basename_anywhere": false
+        },
+        "qc": {
+          "declared_path": "metrics_recovery_qc.json",
+          "found_basename_anywhere": true
+        },
+        "original_invalid_incident": {
+          "declared_path": "block7_attempt3_portforward_failure.md",
+          "found_basename_anywhere": false
+        }
+      }
+    }
+  ],
+  "rps": {
+    "all60_range": [
+      1.9874159418887363,
+      2.002529228316959
+    ],
+    "original18_range": [
+      1.9874159418887363,
+      1.9962385039460644
+    ],
+    "confirmed": "Exported cloud RPS integral is approximately twice client request counts; no historical values have been divided or corrected.",
+    "likely_explanation": "ServiceMonitor selects tier-specific and aggregate Services sharing pod endpoints; service/job copies are summed.",
+    "selected_services_in_saved_configuration": [
+      "workload-cloud",
+      "workload-edge",
+      "workload"
+    ],
+    "unresolved": "Historical targets, rendered scrape configuration, raw labelled counters/buckets and exact deployed image/configuration hashes are unavailable. Duplicate historical scraping is not conclusively reconstructed."
+  },
+  "missing_historical_assets": [
+    "analysis/_lib.py",
+    "experiments/stage_a_analysis.py",
+    "experiments/cumulative_analysis.py",
+    "results/calibration/session_admission_log.csv",
+    "results/raw_v2_strongcloud"
+  ],
+  "saved_sensitivity_rows_to_check_against_text": [
+    {
+      "sensitivity_scope": "EXCLUDE_BLOCK6_unauthorised_attempt3_continuation",
+      "n_blocks": "9",
+      "comparison": "G30_vs_F30",
+      "metric": "lat95_mean_ms",
+      "sensitivity_mean_diff": "-31.183",
+      "primary_mean_diff": "-14.3491",
+      "sensitivity_ci_low": "-69.7489",
+      "sensitivity_ci_high": "-3.5604",
+      "primary_ci_low": "-61.7546",
+      "primary_ci_high": "30.4979",
+      "same_direction_as_primary": "True",
+      "sensitivity_effect_size": "-0.5327",
+      "primary_effect_size": "-0.1871"
+    },
+    {
+      "sensitivity_scope": "EXCLUDE_BLOCK7_G30_metrics_historical_reexport",
+      "n_blocks": "9",
+      "comparison": "G30_vs_F30",
+      "metric": "lat95_mean_ms",
+      "sensitivity_mean_diff": "-15.4792",
+      "primary_mean_diff": "-14.3491",
+      "sensitivity_ci_low": "-67.2413",
+      "sensitivity_ci_high": "34.1417",
+      "primary_ci_low": "-61.7546",
+      "primary_ci_high": "30.4979",
+      "same_direction_as_primary": "True",
+      "sensitivity_effect_size": "-0.1905",
+      "primary_effect_size": "-0.1871"
+    },
+    {
+      "sensitivity_scope": "EXCLUDE_BOTH_additional_robustness",
+      "n_blocks": "8",
+      "comparison": "G30_vs_F30",
+      "metric": "lat95_mean_ms",
+      "sensitivity_mean_diff": "-34.5586",
+      "primary_mean_diff": "-14.3491",
+      "sensitivity_ci_low": "-77.3566",
+      "sensitivity_ci_high": "-3.4442",
+      "primary_ci_low": "-61.7546",
+      "primary_ci_high": "30.4979",
+      "same_direction_as_primary": "True",
+      "sensitivity_effect_size": "-0.5607",
+      "primary_effect_size": "-0.1871"
+    }
+  ],
+  "limitations": [
+    "Tests and this validation were performed retrospectively; no pre-experiment validation claim is made.",
+    "Current source/configuration agreement is not proof of exact historical deployed binaries; historical hashes are absent.",
+    "TARGET_URL and actual HPA/adapter responses are not retained in run metadata; current mappings plus zero edge RPS support cloud targeting but do not prove every historical runtime setting.",
+    "Independent summary checks reproduce stored estimators, including mean of windowed p95s, not request-level p95.",
+    "Series boundary gaps are reported without interpolation. Counter resets cannot be audited from aggregate rates alone.",
+    "Agent replay uses recorded inputs and cannot reconstruct counterfactual closed-loop performance.",
+    "Initial five logged decisions per agent run are excluded from numerical replay because preceding history is not captured.",
+    "Pod restart checks can miss transient failures between polls. Missing observations are not proof of health.",
+    "Recovery completeness does not establish exact equivalence to an unavailable original export.",
+    "Original cumulative analysis cannot execute as packaged because historical analysis modules are missing.",
+    "No Kubernetes, Prometheus, Docker or k6 workload was started or contacted by this validation script."
+  ]
+}

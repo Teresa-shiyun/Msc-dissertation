@@ -1,0 +1,475 @@
+{
+  "pod": "e1-probe-fc9e70133a21",
+  "started": "2026-11-16T03:14:10.519691+00:00",
+  "calls": [
+    {
+      "time": "2026-11-16T03:14:10.519691+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "deploy",
+        "orchestration-agent",
+        "-o",
+        "json"
+      ],
+      "exit": 0,
+      "stdout": "{\n    \"apiVersion\": \"apps/v1\",\n    \"kind\": \"Deployment\",\n    \"metadata\": {\n        \"annotations\": {\n            \"deployment.kubernetes.io/revision\": \"203\",\n            \"kubectl.kubernetes.io/last-applied-configuration\": \"{\\\"apiVersion\\\":\\\"apps/v1\\\",\\\"kind\\\":\\\"Deployment\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"labels\\\":{\\\"app\\\":\\\"orchestration-agent\\\",\\\"arm\\\":\\\"C\\\"},\\\"name\\\":\\\"orchestration-agent\\\",\\\"namespace\\\":\\\"tools\\\"},\\\"spec\\\":{\\\"replicas\\\":1,\\\"selector\\\":{\\\"matchLabels\\\":{\\\"app\\\":\\\"orchestration-agent\\\"}},\\\"strategy\\\":{\\\"type\\\":\\\"Recreate\\\"},\\\"template\\\":{\\\"metadata\\\":{\\\"labels\\\":{\\\"app\\\":\\\"orchestration-agent\\\",\\\"arm\\\":\\\"C\\\"}},\\\"spec\\\":{\\\"containers\\\":[{\\\"args\\\":[\\\"run\\\",\\\"--policy\\\",\\\"$(AGENT_POLICY)\\\",\\\"--interval\\\",\\\"10\\\",\\\"--log-level\\\",\\\"INFO\\\"],\\\"env\\\":[{\\\"name\\\":\\\"AGENT_POLICY\\\",\\\"value\\\":\\\"policies/thresholds_v1.yaml\\\"},{\\\"name\\\":\\\"PROMETHEUS_URL\\\",\\\"value\\\":\\\"http://kube-prom-stack-prometheus.monitoring.svc:9090\\\"},{\\\"name\\\":\\\"PYTHONUNBUFFERED\\\",\\\"value\\\":\\\"1\\\"}],\\\"image\\\":\\\"orchestration-agent:0.1.0\\\",\\\"imagePullPolicy\\\":\\\"IfNotPresent\\\",\\\"name\\\":\\\"agent\\\",\\\"resources\\\":{\\\"limits\\\":{\\\"cpu\\\":\\\"200m\\\",\\\"memory\\\":\\\"128Mi\\\"},\\\"requests\\\":{\\\"cpu\\\":\\\"50m\\\",\\\"memory\\\":\\\"64Mi\\\"}}}],\\\"serviceAccountName\\\":\\\"orchestration-agent\\\",\\\"tolerations\\\":[{\\\"effect\\\":\\\"NoSchedule\\\",\\\"key\\\":\\\"node-role.kubernetes.io/control-plane\\\",\\\"operator\\\":\\\"Exists\\\"}]}}}}\\n\"\n        },\n        \"creationTimestamp\": \"2026-05-02T13:01:19Z\",\n        \"generation\": 282,\n        \"labels\": {\n            \"app\": \"orchestration-agent\",\n            \"arm\": \"C\"\n        },\n        \"name\": \"orchestration-agent\",\n        \"namespace\": \"tools\",\n        \"resourceVersion\": \"1759604\",\n        \"uid\": \"cf733b91-9e42-43bf-8acb-4317ccd7a8f9\"\n    },\n    \"spec\": {\n        \"progressDeadlineSeconds\": 600,\n        \"replicas\": 0,\n        \"revisionHistoryLimit\": 10,\n        \"selector\": {\n            \"matchLabels\": {\n                \"app\": \"orchestration-agent\"\n            }\n        },\n        \"strategy\": {\n            \"type\": \"Recreate\"\n        },\n        \"template\": {\n            \"metadata\": {\n                \"annotations\": {\n                    \"kubectl.kubernetes.io/restartedAt\": \"2026-07-11T05:41:45+01:00\"\n                },\n                \"labels\": {\n                    \"app\": \"orchestration-agent\",\n                    \"arm\": \"C\"\n                }\n            },\n            \"spec\": {\n                \"containers\": [\n                    {\n                        \"args\": [\n                            \"run\",\n                            \"--policy\",\n                            \"$(AGENT_POLICY)\",\n                            \"--interval\",\n                            \"10\",\n                            \"--log-level\",\n                            \"INFO\"\n                        ],\n                        \"env\": [\n                            {\n                                \"name\": \"AGENT_POLICY\",\n                                \"value\": \"policies/ablation_p30.yaml\"\n                            },\n                            {\n                                \"name\": \"PROMETHEUS_URL\",\n                                \"value\": \"http://kube-prom-stack-prometheus.monitoring.svc:9090\"\n                            },\n                            {\n                                \"name\": \"PYTHONUNBUFFERED\",\n                                \"value\": \"1\"\n                            }\n                        ],\n                        \"image\": \"orchestration-agent:0.1.0\",\n                        \"imagePullPolicy\": \"IfNotPresent\",\n                        \"name\": \"agent\",\n                        \"resources\": {\n                            \"limits\": {\n                                \"cpu\": \"200m\",\n                                \"memory\": \"128Mi\"\n                            },\n                            \"requests\": {\n                                \"cpu\": \"50m\",\n                                \"memory\": \"64Mi\"\n                            }\n                        },\n                        \"terminationMessagePath\": \"/dev/termination-log\",\n                        \"terminationMessagePolicy\": \"File\"\n                    }\n                ],\n                \"dnsPolicy\": \"ClusterFirst\",\n                \"restartPolicy\": \"Always\",\n                \"schedulerName\": \"default-scheduler\",\n                \"securityContext\": {},\n                \"serviceAccount\": \"orchestration-agent\",\n                \"serviceAccountName\": \"orchestration-agent\",\n                \"terminationGracePeriodSeconds\": 30,\n                \"tolerations\": [\n                    {\n                        \"effect\": \"NoSchedule\",\n                        \"key\": \"node-role.kubernetes.io/control-plane\",\n                        \"operator\": \"Exists\"\n                    }\n                ]\n            }\n        }\n    },\n    \"status\": {\n        \"conditions\": [\n            {\n                \"lastTransitionTime\": \"2026-07-11T04:42:26Z\",\n                \"lastUpdateTime\": \"2026-07-11T04:42:26Z\",\n                \"message\": \"Deployment has minimum availability.\",\n                \"reason\": \"MinimumReplicasAvailable\",\n                \"status\": \"True\",\n                \"type\": \"Available\"\n            },\n            {\n                \"lastTransitionTime\": \"2026-05-02T13:01:19Z\",\n                \"lastUpdateTime\": \"2026-07-11T04:42:26Z\",\n                \"message\": \"ReplicaSet \\\"orchestration-agent-756749664d\\\" has successfully progressed.\",\n                \"reason\": \"NewReplicaSetAvailable\",\n                \"status\": \"True\",\n                \"type\": \"Progressing\"\n            }\n        ],\n        \"observedGeneration\": 282,\n        \"terminatingReplicas\": 0\n    }\n}\n",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:10.625551+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "workload",
+        "get",
+        "deploy",
+        "workload-cloud",
+        "-o",
+        "json"
+      ],
+      "exit": 0,
+      "stdout": "{\n    \"apiVersion\": \"apps/v1\",\n    \"kind\": \"Deployment\",\n    \"metadata\": {\n        \"annotations\": {\n            \"deployment.kubernetes.io/revision\": \"4\",\n            \"kubectl.kubernetes.io/last-applied-configuration\": \"{\\\"apiVersion\\\":\\\"apps/v1\\\",\\\"kind\\\":\\\"Deployment\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"labels\\\":{\\\"app\\\":\\\"workload\\\",\\\"tier\\\":\\\"cloud\\\"},\\\"name\\\":\\\"workload-cloud\\\",\\\"namespace\\\":\\\"workload\\\"},\\\"spec\\\":{\\\"replicas\\\":1,\\\"selector\\\":{\\\"matchLabels\\\":{\\\"app\\\":\\\"workload\\\",\\\"tier\\\":\\\"cloud\\\"}},\\\"template\\\":{\\\"metadata\\\":{\\\"labels\\\":{\\\"app\\\":\\\"workload\\\",\\\"tier\\\":\\\"cloud\\\"}},\\\"spec\\\":{\\\"containers\\\":[{\\\"env\\\":[{\\\"name\\\":\\\"TIER\\\",\\\"value\\\":\\\"cloud\\\"},{\\\"name\\\":\\\"NODE_NAME\\\",\\\"valueFrom\\\":{\\\"fieldRef\\\":{\\\"fieldPath\\\":\\\"spec.nodeName\\\"}}},{\\\"name\\\":\\\"POD_NAME\\\",\\\"valueFrom\\\":{\\\"fieldRef\\\":{\\\"fieldPath\\\":\\\"metadata.name\\\"}}}],\\\"image\\\":\\\"workload:0.1.0\\\",\\\"imagePullPolicy\\\":\\\"IfNotPresent\\\",\\\"livenessProbe\\\":{\\\"httpGet\\\":{\\\"path\\\":\\\"/healthz\\\",\\\"port\\\":\\\"http\\\"},\\\"periodSeconds\\\":10},\\\"name\\\":\\\"workload\\\",\\\"ports\\\":[{\\\"containerPort\\\":8000,\\\"name\\\":\\\"http\\\"}],\\\"readinessProbe\\\":{\\\"httpGet\\\":{\\\"path\\\":\\\"/healthz\\\",\\\"port\\\":\\\"http\\\"},\\\"periodSeconds\\\":5},\\\"resources\\\":{\\\"limits\\\":{\\\"cpu\\\":\\\"1000m\\\",\\\"memory\\\":\\\"1Gi\\\"},\\\"requests\\\":{\\\"cpu\\\":\\\"200m\\\",\\\"memory\\\":\\\"256Mi\\\"}}}],\\\"nodeSelector\\\":{\\\"tier\\\":\\\"cloud\\\"}}}}}\\n\"\n        },\n        \"creationTimestamp\": \"2026-05-02T12:30:27Z\",\n        \"generation\": 1157,\n        \"labels\": {\n            \"app\": \"workload\",\n            \"tier\": \"cloud\"\n        },\n        \"name\": \"workload-cloud\",\n        \"namespace\": \"workload\",\n        \"resourceVersion\": \"1762303\",\n        \"uid\": \"c50478f2-0f4c-4b85-90db-44f3a8d7119a\"\n    },\n    \"spec\": {\n        \"progressDeadlineSeconds\": 600,\n        \"replicas\": 1,\n        \"revisionHistoryLimit\": 10,\n        \"selector\": {\n            \"matchLabels\": {\n                \"app\": \"workload\",\n                \"tier\": \"cloud\"\n            }\n        },\n        \"strategy\": {\n            \"rollingUpdate\": {\n                \"maxSurge\": \"25%\",\n                \"maxUnavailable\": \"25%\"\n            },\n            \"type\": \"RollingUpdate\"\n        },\n        \"template\": {\n            \"metadata\": {\n                \"annotations\": {\n                    \"kubectl.kubernetes.io/restartedAt\": \"2026-05-02T21:48:44+08:00\"\n                },\n                \"labels\": {\n                    \"app\": \"workload\",\n                    \"tier\": \"cloud\"\n                }\n            },\n            \"spec\": {\n                \"containers\": [\n                    {\n                        \"env\": [\n                            {\n                                \"name\": \"TIER\",\n                                \"value\": \"cloud\"\n                            },\n                            {\n                                \"name\": \"NODE_NAME\",\n                                \"valueFrom\": {\n                                    \"fieldRef\": {\n                                        \"apiVersion\": \"v1\",\n                                        \"fieldPath\": \"spec.nodeName\"\n                                    }\n                                }\n                            },\n                            {\n                                \"name\": \"POD_NAME\",\n                                \"valueFrom\": {\n                                    \"fieldRef\": {\n                                        \"apiVersion\": \"v1\",\n                                        \"fieldPath\": \"metadata.name\"\n                                    }\n                                }\n                            }\n                        ],\n                        \"image\": \"workload:0.1.0\",\n                        \"imagePullPolicy\": \"IfNotPresent\",\n                        \"livenessProbe\": {\n                            \"failureThreshold\": 3,\n                            \"httpGet\": {\n                                \"path\": \"/healthz\",\n                                \"port\": \"http\",\n                                \"scheme\": \"HTTP\"\n                            },\n                            \"periodSeconds\": 10,\n                            \"successThreshold\": 1,\n                            \"timeoutSeconds\": 1\n                        },\n                        \"name\": \"workload\",\n                        \"ports\": [\n                            {\n                                \"containerPort\": 8000,\n                                \"name\": \"http\",\n                                \"protocol\": \"TCP\"\n                            }\n                        ],\n                        \"readinessProbe\": {\n                            \"failureThreshold\": 3,\n                            \"httpGet\": {\n                                \"path\": \"/healthz\",\n                                \"port\": \"http\",\n                                \"scheme\": \"HTTP\"\n                            },\n                            \"periodSeconds\": 5,\n                            \"successThreshold\": 1,\n                            \"timeoutSeconds\": 1\n                        },\n                        \"resources\": {\n                            \"limits\": {\n                                \"cpu\": \"1\",\n                                \"memory\": \"1Gi\"\n                            },\n                            \"requests\": {\n                                \"cpu\": \"200m\",\n                                \"memory\": \"256Mi\"\n                            }\n                        },\n                        \"terminationMessagePath\": \"/dev/termination-log\",\n                        \"terminationMessagePolicy\": \"File\"\n                    }\n                ],\n                \"dnsPolicy\": \"ClusterFirst\",\n                \"nodeSelector\": {\n                    \"tier\": \"cloud\"\n                },\n                \"restartPolicy\": \"Always\",\n                \"schedulerName\": \"default-scheduler\",\n                \"securityContext\": {},\n                \"terminationGracePeriodSeconds\": 30\n            }\n        }\n    },\n    \"status\": {\n        \"availableReplicas\": 1,\n        \"conditions\": [\n            {\n                \"lastTransitionTime\": \"2026-05-02T12:30:27Z\",\n                \"lastUpdateTime\": \"2026-06-30T17:40:07Z\",\n                \"message\": \"ReplicaSet \\\"workload-cloud-6f545f89ff\\\" has successfully progressed.\",\n                \"reason\": \"NewReplicaSetAvailable\",\n                \"status\": \"True\",\n                \"type\": \"Progressing\"\n            },\n            {\n                \"lastTransitionTime\": \"2026-07-11T05:09:41Z\",\n                \"lastUpdateTime\": \"2026-07-11T05:09:41Z\",\n                \"message\": \"Deployment has minimum availability.\",\n                \"reason\": \"MinimumReplicasAvailable\",\n                \"status\": \"True\",\n                \"type\": \"Available\"\n            }\n        ],\n        \"observedGeneration\": 1157,\n        \"readyReplicas\": 1,\n        \"replicas\": 1,\n        \"terminatingReplicas\": 0,\n        \"updatedReplicas\": 1\n    }\n}\n",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:10.730474+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "workload",
+        "get",
+        "hpa",
+        "-o",
+        "json"
+      ],
+      "exit": 0,
+      "stdout": "{\n    \"apiVersion\": \"v1\",\n    \"items\": [],\n    \"kind\": \"List\",\n    \"metadata\": {\n        \"resourceVersion\": \"\"\n    }\n}\n",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:10.829673+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "create",
+        "-f",
+        "-"
+      ],
+      "exit": 0,
+      "stdout": "pod/e1-probe-fc9e70133a21 created\n",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:10.996792+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"False\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"message\":\"containers with unready status: [probe]\",\"observedGeneration\":1,\"reason\":\"ContainersNotReady\",\"status\":\"False\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"message\":\"containers with unready status: [probe]\",\"observedGeneration\":1,\"reason\":\"ContainersNotReady\",\"status\":\"False\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"image\":\"orchestration-agent:0.1.0\",\"imageID\":\"\",\"lastState\":{},\"name\":\"probe\",\"ready\":false,\"restartCount\":0,\"started\":false,\"state\":{\"waiting\":{\"reason\":\"ContainerCreating\"}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Pending\",\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:16.101230+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:21.195901+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:26.308804+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:31.451113+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:36.591518+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:41.690647+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:46.808346+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:51.904142+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:14:57.016323+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:15:02.133866+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:15:07.237072+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:15:12.337702+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:15:17.436472+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:15:22.535954+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:15:27.635308+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:12Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":true,\"resources\":{},\"restartCount\":0,\"started\":true,\"state\":{\"running\":{\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Running\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:15:32.744072+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "get",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "-o",
+        "jsonpath={.status}"
+      ],
+      "exit": 0,
+      "stdout": "{\"conditions\":[{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:15:29Z\",\"observedGeneration\":1,\"status\":\"False\",\"type\":\"PodReadyToStartContainers\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:11Z\",\"observedGeneration\":1,\"reason\":\"PodCompleted\",\"status\":\"True\",\"type\":\"Initialized\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:15:28Z\",\"observedGeneration\":1,\"reason\":\"PodCompleted\",\"status\":\"False\",\"type\":\"Ready\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:15:28Z\",\"observedGeneration\":1,\"reason\":\"PodCompleted\",\"status\":\"False\",\"type\":\"ContainersReady\"},{\"lastProbeTime\":null,\"lastTransitionTime\":\"2026-11-16T03:14:10Z\",\"observedGeneration\":1,\"status\":\"True\",\"type\":\"PodScheduled\"}],\"containerStatuses\":[{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"image\":\"docker.io/library/orchestration-agent:0.1.0\",\"imageID\":\"sha256:78a26484b1efbe2fad6ca15938b9517ec85fb62936e594f595eb2f5dcbc9cf54\",\"lastState\":{},\"name\":\"probe\",\"ready\":false,\"resources\":{},\"restartCount\":0,\"started\":false,\"state\":{\"terminated\":{\"containerID\":\"containerd://a1cc94bf223543abf4ef0466c1ec0c99c46432609c6d93b740a59434272cda48\",\"exitCode\":0,\"finishedAt\":\"2026-11-16T03:15:27Z\",\"reason\":\"Completed\",\"startedAt\":\"2026-11-16T03:14:11Z\"}},\"user\":{\"linux\":{\"gid\":0,\"supplementalGroups\":[0],\"uid\":0}},\"volumeMounts\":[{\"mountPath\":\"/var/run/secrets/kubernetes.io/serviceaccount\",\"name\":\"kube-api-access-nnl8g\",\"readOnly\":true,\"recursiveReadOnly\":\"Disabled\"}]}],\"hostIP\":\"172.18.0.4\",\"hostIPs\":[{\"ip\":\"172.18.0.4\"}],\"observedGeneration\":1,\"phase\":\"Succeeded\",\"podIP\":\"10.244.0.5\",\"podIPs\":[{\"ip\":\"10.244.0.5\"}],\"qosClass\":\"BestEffort\",\"startTime\":\"2026-11-16T03:14:11Z\"}",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:15:32.847544+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "logs",
+        "e1-probe-fc9e70133a21"
+      ],
+      "exit": 0,
+      "stdout": "{\"epoch\": 1794798852.5393248, \"sdk\": \"36.0.2\", \"deployment\": \"workload-cloud\", \"spec\": 1, \"status\": 1, \"metrics_module_sha256\": \"b9833db2034d0886ba567a3e8cc610ae4d4b21a3a5adea44a6457fd86a0933be\"}\n{\"epoch\": 1794798852.5447757, \"phase\": \"baseline\", \"query\": [\"avg_over_time((sum(rate(container_cpu_usage_seconds_total{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\",resource=\\\"cpu\\\"}))[30s:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798852.543,\\\"0.011260378881559311\\\"]}]}}\"}\n{\"epoch\": 1794798852.54762, \"phase\": \"baseline\", \"query\": [\"avg_over_time((sum(rate(container_cpu_usage_seconds_total{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\",resource=\\\"cpu\\\"}))[1m:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798852.547,\\\"0.010856015544678558\\\"]}]}}\"}\n{\"epoch\": 1794798852.551385, \"phase\": \"baseline\", \"query\": [\"avg_over_time((sum(rate(container_cpu_usage_seconds_total{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\",resource=\\\"cpu\\\"}))[5m:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798852.549,\\\"0.0107941880106875\\\"]}]}}\"}\n{\"epoch\": 1794798852.5543256, \"phase\": \"baseline\", \"query\": [\"avg_over_time((histogram_quantile(0.95, sum by (le) (rate(workload_request_duration_seconds_bucket{tier=\\\"cloud\\\",route=\\\"/work\\\"}[2m]))) * 1000)[30s:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[]}}\"}\n{\"epoch\": 1794798852.5570266, \"phase\": \"baseline\", \"query\": [\"avg_over_time((histogram_quantile(0.95, sum by (le) (rate(workload_request_duration_seconds_bucket{tier=\\\"cloud\\\",route=\\\"/work\\\"}[2m]))) * 1000)[5m:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[]}}\"}\n{\"epoch\": 1794798852.559772, \"phase\": \"baseline\", \"query\": [\"sum(rate(workload_requests_total{tier=\\\"cloud\\\",route=\\\"/work\\\"}[1m])) / count(count by (pod) (workload_requests_total{tier=\\\"cloud\\\"}))\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[]}}\"}\n{\"epoch\": 1794798852.559962, \"phase\": \"baseline\", \"parsed\": {\"cpu_30s\": 0.011260378881559311, \"cpu_60s\": 0.010856015544678558, \"cpu_5m\": 0.0107941880106875, \"lat95_30s_ms\": null, \"lat95_5m_ms\": null, \"rps_per_pod\": null}}\n{\"epoch\": 1794798852.5649137, \"phase\": \"traffic\", \"request\": 1, \"http\": 200}\n{\"epoch\": 1794798853.5659564, \"phase\": \"traffic\", \"request\": 2, \"http\": 200}\n{\"epoch\": 1794798854.5657654, \"phase\": \"traffic\", \"request\": 3, \"http\": 200}\n{\"epoch\": 1794798855.5669138, \"phase\": \"traffic\", \"request\": 4, \"http\": 200}\n{\"epoch\": 1794798856.5660577, \"phase\": \"traffic\", \"request\": 5, \"http\": 200}\n{\"epoch\": 1794798857.566515, \"phase\": \"traffic\", \"request\": 6, \"http\": 200}\n{\"epoch\": 1794798858.5682044, \"phase\": \"traffic\", \"request\": 7, \"http\": 200}\n{\"epoch\": 1794798859.5663867, \"phase\": \"traffic\", \"request\": 8, \"http\": 200}\n{\"epoch\": 1794798860.5669723, \"phase\": \"traffic\", \"request\": 9, \"http\": 200}\n{\"epoch\": 1794798861.5669518, \"phase\": \"traffic\", \"request\": 10, \"http\": 200}\n{\"epoch\": 1794798862.5688338, \"phase\": \"traffic\", \"request\": 11, \"http\": 200}\n{\"epoch\": 1794798863.5673723, \"phase\": \"traffic\", \"request\": 12, \"http\": 200}\n{\"epoch\": 1794798864.5674434, \"phase\": \"traffic\", \"request\": 13, \"http\": 200}\n{\"epoch\": 1794798865.568255, \"phase\": \"traffic\", \"request\": 14, \"http\": 200}\n{\"epoch\": 1794798866.5674524, \"phase\": \"traffic\", \"request\": 15, \"http\": 200}\n{\"epoch\": 1794798867.567758, \"phase\": \"traffic\", \"request\": 16, \"http\": 200}\n{\"epoch\": 1794798868.5678756, \"phase\": \"traffic\", \"request\": 17, \"http\": 200}\n{\"epoch\": 1794798869.5685241, \"phase\": \"traffic\", \"request\": 18, \"http\": 200}\n{\"epoch\": 1794798870.568064, \"phase\": \"traffic\", \"request\": 19, \"http\": 200}\n{\"epoch\": 1794798871.5688498, \"phase\": \"traffic\", \"request\": 20, \"http\": 200}\n{\"epoch\": 1794798872.568484, \"phase\": \"traffic\", \"request\": 21, \"http\": 200}\n{\"epoch\": 1794798873.5685048, \"phase\": \"traffic\", \"request\": 22, \"http\": 200}\n{\"epoch\": 1794798874.5688515, \"phase\": \"traffic\", \"request\": 23, \"http\": 200}\n{\"epoch\": 1794798875.5693033, \"phase\": \"traffic\", \"request\": 24, \"http\": 200}\n{\"epoch\": 1794798876.5688348, \"phase\": \"traffic\", \"request\": 25, \"http\": 200}\n{\"epoch\": 1794798877.569566, \"phase\": \"traffic\", \"request\": 26, \"http\": 200}\n{\"epoch\": 1794798878.569594, \"phase\": \"traffic\", \"request\": 27, \"http\": 200}\n{\"epoch\": 1794798879.569489, \"phase\": \"traffic\", \"request\": 28, \"http\": 200}\n{\"epoch\": 1794798880.5696683, \"phase\": \"traffic\", \"request\": 29, \"http\": 200}\n{\"epoch\": 1794798881.56868, \"phase\": \"traffic\", \"request\": 30, \"http\": 200}\n{\"epoch\": 1794798881.572885, \"phase\": \"load_30\", \"query\": [\"avg_over_time((sum(rate(container_cpu_usage_seconds_total{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\",resource=\\\"cpu\\\"}))[30s:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798881.571,\\\"0.0158415934018904\\\"]}]}}\"}\n{\"epoch\": 1794798881.5765743, \"phase\": \"load_30\", \"query\": [\"avg_over_time((sum(rate(container_cpu_usage_seconds_total{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\",resource=\\\"cpu\\\"}))[1m:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798881.575,\\\"0.013550986141724855\\\"]}]}}\"}\n{\"epoch\": 1794798881.5798674, \"phase\": \"load_30\", \"query\": [\"avg_over_time((sum(rate(container_cpu_usage_seconds_total{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\",resource=\\\"cpu\\\"}))[5m:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798881.579,\\\"0.01131785357270498\\\"]}]}}\"}\n{\"epoch\": 1794798881.5835247, \"phase\": \"load_30\", \"query\": [\"avg_over_time((histogram_quantile(0.95, sum by (le) (rate(workload_request_duration_seconds_bucket{tier=\\\"cloud\\\",route=\\\"/work\\\"}[2m]))) * 1000)[30s:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798881.582,\\\"4.729279654875699\\\"]}]}}\"}\n{\"epoch\": 1794798881.5867603, \"phase\": \"load_30\", \"query\": [\"avg_over_time((histogram_quantile(0.95, sum by (le) (rate(workload_request_duration_seconds_bucket{tier=\\\"cloud\\\",route=\\\"/work\\\"}[2m]))) * 1000)[5m:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798881.585,\\\"4.729279654875699\\\"]}]}}\"}\n{\"epoch\": 1794798881.589325, \"phase\": \"load_30\", \"query\": [\"sum(rate(workload_requests_total{tier=\\\"cloud\\\",route=\\\"/work\\\"}[1m])) / count(count by (pod) (workload_requests_total{tier=\\\"cloud\\\"}))\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798881.588,\\\"0.9639590312848976\\\"]}]}}\"}\n{\"epoch\": 1794798881.5895476, \"phase\": \"load_30\", \"parsed\": {\"cpu_30s\": 0.0158415934018904, \"cpu_60s\": 0.013550986141724855, \"cpu_5m\": 0.01131785357270498, \"lat95_30s_ms\": 4.729279654875699, \"lat95_5m_ms\": 4.729279654875699, \"rps_per_pod\": 0.9639590312848976}}\n{\"epoch\": 1794798882.5683908, \"phase\": \"traffic\", \"request\": 31, \"http\": 200}\n{\"epoch\": 1794798883.569122, \"phase\": \"traffic\", \"request\": 32, \"http\": 200}\n{\"epoch\": 1794798884.5705466, \"phase\": \"traffic\", \"request\": 33, \"http\": 200}\n{\"epoch\": 1794798885.5689075, \"phase\": \"traffic\", \"request\": 34, \"http\": 200}\n{\"epoch\": 1794798886.5689225, \"phase\": \"traffic\", \"request\": 35, \"http\": 200}\n{\"epoch\": 1794798887.5697026, \"phase\": \"traffic\", \"request\": 36, \"http\": 200}\n{\"epoch\": 1794798888.5694222, \"phase\": \"traffic\", \"request\": 37, \"http\": 200}\n{\"epoch\": 1794798889.5699265, \"phase\": \"traffic\", \"request\": 38, \"http\": 200}\n{\"epoch\": 1794798890.5694113, \"phase\": \"traffic\", \"request\": 39, \"http\": 200}\n{\"epoch\": 1794798891.5700152, \"phase\": \"traffic\", \"request\": 40, \"http\": 200}\n{\"epoch\": 1794798892.5742097, \"phase\": \"traffic\", \"request\": 41, \"http\": 200}\n{\"epoch\": 1794798893.5718405, \"phase\": \"traffic\", \"request\": 42, \"http\": 200}\n{\"epoch\": 1794798894.5696924, \"phase\": \"traffic\", \"request\": 43, \"http\": 200}\n{\"epoch\": 1794798895.5703537, \"phase\": \"traffic\", \"request\": 44, \"http\": 200}\n{\"epoch\": 1794798896.569972, \"phase\": \"traffic\", \"request\": 45, \"http\": 200}\n{\"epoch\": 1794798897.5703304, \"phase\": \"traffic\", \"request\": 46, \"http\": 200}\n{\"epoch\": 1794798898.570354, \"phase\": \"traffic\", \"request\": 47, \"http\": 200}\n{\"epoch\": 1794798899.569858, \"phase\": \"traffic\", \"request\": 48, \"http\": 200}\n{\"epoch\": 1794798900.570625, \"phase\": \"traffic\", \"request\": 49, \"http\": 200}\n{\"epoch\": 1794798901.5712607, \"phase\": \"traffic\", \"request\": 50, \"http\": 200}\n{\"epoch\": 1794798902.5705514, \"phase\": \"traffic\", \"request\": 51, \"http\": 200}\n{\"epoch\": 1794798903.5714648, \"phase\": \"traffic\", \"request\": 52, \"http\": 200}\n{\"epoch\": 1794798904.5708592, \"phase\": \"traffic\", \"request\": 53, \"http\": 200}\n{\"epoch\": 1794798905.5716958, \"phase\": \"traffic\", \"request\": 54, \"http\": 200}\n{\"epoch\": 1794798906.5705757, \"phase\": \"traffic\", \"request\": 55, \"http\": 200}\n{\"epoch\": 1794798907.572497, \"phase\": \"traffic\", \"request\": 56, \"http\": 200}\n{\"epoch\": 1794798908.572355, \"phase\": \"traffic\", \"request\": 57, \"http\": 200}\n{\"epoch\": 1794798909.5718813, \"phase\": \"traffic\", \"request\": 58, \"http\": 200}\n{\"epoch\": 1794798910.5720038, \"phase\": \"traffic\", \"request\": 59, \"http\": 200}\n{\"epoch\": 1794798911.5700197, \"phase\": \"traffic\", \"request\": 60, \"http\": 200}\n{\"epoch\": 1794798911.572983, \"phase\": \"load_60\", \"query\": [\"avg_over_time((sum(rate(container_cpu_usage_seconds_total{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\",resource=\\\"cpu\\\"}))[30s:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798911.572,\\\"0.02610688116839353\\\"]}]}}\"}\n{\"epoch\": 1794798911.5760956, \"phase\": \"load_60\", \"query\": [\"avg_over_time((sum(rate(container_cpu_usage_seconds_total{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\",resource=\\\"cpu\\\"}))[1m:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798911.575,\\\"0.020974237285141962\\\"]}]}}\"}\n{\"epoch\": 1794798911.5787435, \"phase\": \"load_60\", \"query\": [\"avg_over_time((sum(rate(container_cpu_usage_seconds_total{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\",resource=\\\"cpu\\\"}))[5m:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798911.578,\\\"0.012862707301309296\\\"]}]}}\"}\n{\"epoch\": 1794798911.5813186, \"phase\": \"load_60\", \"query\": [\"avg_over_time((histogram_quantile(0.95, sum by (le) (rate(workload_request_duration_seconds_bucket{tier=\\\"cloud\\\",route=\\\"/work\\\"}[2m]))) * 1000)[30s:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798911.580,\\\"4.805763998569091\\\"]}]}}\"}\n{\"epoch\": 1794798911.583871, \"phase\": \"load_60\", \"query\": [\"avg_over_time((histogram_quantile(0.95, sum by (le) (rate(workload_request_duration_seconds_bucket{tier=\\\"cloud\\\",route=\\\"/work\\\"}[2m]))) * 1000)[5m:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798911.583,\\\"4.775170261091734\\\"]}]}}\"}\n{\"epoch\": 1794798911.586764, \"phase\": \"load_60\", \"query\": [\"sum(rate(workload_requests_total{tier=\\\"cloud\\\",route=\\\"/work\\\"}[1m])) / count(count by (pod) (workload_requests_total{tier=\\\"cloud\\\"}))\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798911.586,\\\"1.9806082703935797\\\"]}]}}\"}\n{\"epoch\": 1794798911.586934, \"phase\": \"load_60\", \"parsed\": {\"cpu_30s\": 0.02610688116839353, \"cpu_60s\": 0.020974237285141962, \"cpu_5m\": 0.012862707301309296, \"lat95_30s_ms\": 4.805763998569091, \"lat95_5m_ms\": 4.775170261091734, \"rps_per_pod\": 1.9806082703935797}}\n{\"epoch\": 1794798912.5708551, \"phase\": \"traffic\", \"request\": 61, \"http\": 200}\n{\"epoch\": 1794798913.571238, \"phase\": \"traffic\", \"request\": 62, \"http\": 200}\n{\"epoch\": 1794798914.5708406, \"phase\": \"traffic\", \"request\": 63, \"http\": 200}\n{\"epoch\": 1794798915.5710814, \"phase\": \"traffic\", \"request\": 64, \"http\": 200}\n{\"epoch\": 1794798916.5709748, \"phase\": \"traffic\", \"request\": 65, \"http\": 200}\n{\"epoch\": 1794798917.5717583, \"phase\": \"traffic\", \"request\": 66, \"http\": 200}\n{\"epoch\": 1794798918.5714862, \"phase\": \"traffic\", \"request\": 67, \"http\": 200}\n{\"epoch\": 1794798919.5730972, \"phase\": \"traffic\", \"request\": 68, \"http\": 200}\n{\"epoch\": 1794798920.5716698, \"phase\": \"traffic\", \"request\": 69, \"http\": 200}\n{\"epoch\": 1794798921.5727844, \"phase\": \"traffic\", \"request\": 70, \"http\": 200}\n{\"epoch\": 1794798922.5726557, \"phase\": \"traffic\", \"request\": 71, \"http\": 200}\n{\"epoch\": 1794798923.5716944, \"phase\": \"traffic\", \"request\": 72, \"http\": 200}\n{\"epoch\": 1794798924.5721483, \"phase\": \"traffic\", \"request\": 73, \"http\": 200}\n{\"epoch\": 1794798925.572074, \"phase\": \"traffic\", \"request\": 74, \"http\": 200}\n{\"epoch\": 1794798926.5730243, \"phase\": \"traffic\", \"request\": 75, \"http\": 200}\n{\"epoch\": 1794798926.575761, \"phase\": \"load_75\", \"query\": [\"avg_over_time((sum(rate(container_cpu_usage_seconds_total{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\",resource=\\\"cpu\\\"}))[30s:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798926.575,\\\"0.027912665945792777\\\"]}]}}\"}\n{\"epoch\": 1794798926.5788763, \"phase\": \"load_75\", \"query\": [\"avg_over_time((sum(rate(container_cpu_usage_seconds_total{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\",resource=\\\"cpu\\\"}))[1m:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798926.578,\\\"0.023537367182866958\\\"]}]}}\"}\n{\"epoch\": 1794798926.582522, \"phase\": \"load_75\", \"query\": [\"avg_over_time((sum(rate(container_cpu_usage_seconds_total{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\\\"workload\\\",container=\\\"workload\\\",pod=~\\\"^workload-cloud-.*\\\",resource=\\\"cpu\\\"}))[5m:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798926.581,\\\"0.013492082302111491\\\"]}]}}\"}\n{\"epoch\": 1794798926.5857553, \"phase\": \"load_75\", \"query\": [\"avg_over_time((histogram_quantile(0.95, sum by (le) (rate(workload_request_duration_seconds_bucket{tier=\\\"cloud\\\",route=\\\"/work\\\"}[2m]))) * 1000)[30s:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798926.585,\\\"4.821935123369769\\\"]}]}}\"}\n{\"epoch\": 1794798926.5883744, \"phase\": \"load_75\", \"query\": [\"avg_over_time((histogram_quantile(0.95, sum by (le) (rate(workload_request_duration_seconds_bucket{tier=\\\"cloud\\\",route=\\\"/work\\\"}[2m]))) * 1000)[5m:10s])\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798926.587,\\\"4.777610126216774\\\"]}]}}\"}\n{\"epoch\": 1794798926.5908697, \"phase\": \"load_75\", \"query\": [\"sum(rate(workload_requests_total{tier=\\\"cloud\\\",route=\\\"/work\\\"}[1m])) / count(count by (pod) (workload_requests_total{tier=\\\"cloud\\\"}))\"], \"http\": 200, \"body\": \"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"resultType\\\":\\\"vector\\\",\\\"result\\\":[{\\\"metric\\\":{},\\\"value\\\":[1794798926.590,\\\"2.00010000520028\\\"]}]}}\"}\n{\"epoch\": 1794798926.5911014, \"phase\": \"load_75\", \"parsed\": {\"cpu_30s\": 0.027912665945792777, \"cpu_60s\": 0.023537367182866958, \"cpu_5m\": 0.013492082302111491, \"lat95_30s_ms\": 4.821935123369769, \"lat95_5m_ms\": 4.777610126216774, \"rps_per_pod\": 2.00010000520028}}\n",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-16T03:15:32.982581+00:00",
+      "command": [
+        "kubectl",
+        "--context",
+        "kind-cloud-edge",
+        "--request-timeout=10s",
+        "-n",
+        "tools",
+        "delete",
+        "pod",
+        "e1-probe-fc9e70133a21",
+        "--wait=false"
+      ],
+      "exit": 0,
+      "stdout": "pod \"e1-probe-fc9e70133a21\" deleted from tools namespace\n",
+      "stderr": ""
+    }
+  ],
+  "scenario": "E1",
+  "outcome": "inconclusive",
+  "probe_spec": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "name": "e1-probe-fc9e70133a21",
+      "namespace": "tools",
+      "labels": {
+        "validation-run": "e1-probe-fc9e70133a21"
+      }
+    },
+    "spec": {
+      "serviceAccountName": "orchestration-agent",
+      "restartPolicy": "Never",
+      "activeDeadlineSeconds": 240,
+      "tolerations": [
+        {
+          "effect": "NoSchedule",
+          "key": "node-role.kubernetes.io/control-plane",
+          "operator": "Exists"
+        }
+      ],
+      "containers": [
+        {
+          "name": "probe",
+          "image": "orchestration-agent:0.1.0",
+          "imagePullPolicy": "Never",
+          "command": [
+            "python",
+            "-u",
+            "-c",
+            "\nimport json, time, requests, kubernetes, hashlib, inspect\nfrom dataclasses import asdict\nfrom kubernetes import client, config\nfrom orchestration_agent.metrics_client import PrometheusClient, WorkloadMetrics\nfrom requests.adapters import HTTPAdapter\nfrom urllib.parse import parse_qs, urlsplit\n\ndef emit(**items):\n    print(json.dumps(dict(epoch=time.time(), **items)), flush=True)\n\nconfig.load_incluster_config()\napi = client.AppsV1Api()\nscale = api.read_namespaced_deployment_scale(\"workload-cloud\",\"workload\",_request_timeout=6)\nemit(sdk=kubernetes.__version__, deployment=scale.metadata.name, spec=scale.spec.replicas,\n     status=scale.status.replicas, metrics_module_sha256=hashlib.sha256(open(inspect.getfile(WorkloadMetrics),\"rb\").read()).hexdigest())\nprom=\"http://kube-prom-stack-prometheus.monitoring.svc:9090\"\n# Observe responses from the deployed client's actual HTTP transport without replacing the data.\nsend=HTTPAdapter.send\ndef observed(self, request, **kw):\n    response=send(self,request,**kw)\n    if \"/api/v1/query?\" in request.url:\n        emit(phase=phase, query=parse_qs(urlsplit(request.url).query).get(\"query\"), http=response.status_code, body=response.text)\n    return response\nHTTPAdapter.send=observed\nmetrics=WorkloadMetrics(PrometheusClient(prom), \"workload\", \"workload-cloud\", \"cloud\")\nphase=\"baseline\"\nemit(phase=phase, parsed=asdict(metrics.sample()))\nfor i in range(75):\n    start=time.monotonic()\n    res=requests.get(\"http://workload-cloud.workload.svc/work\",params={\"n\":3000},timeout=4)\n    emit(phase=\"traffic\", request=i+1, http=res.status_code)\n    res.raise_for_status()\n    if i in (29,59,74):\n        phase=\"load_\"+str(i+1)\n        emit(phase=phase, parsed=asdict(metrics.sample()))\n    time.sleep(max(0,1-(time.monotonic()-start)))\n"
+          ]
+        }
+      ]
+    }
+  },
+  "observed_phase": "Succeeded",
+  "finished": "2026-11-16T03:15:33.107604+00:00",
+  "outcome_note": "Provisional until the raw responses and scenario conditions are reviewed."
+}

@@ -1,0 +1,86 @@
+--- a/agent/src/orchestration_agent/main.py
++++ b/agent/src/orchestration_agent/main.py
+@@ -40,10 +40,13 @@
+ 
+ def _build_bounds(policy: dict) -> Bounds:
+     b = policy.get("bounds", {})
+-    return Bounds(
++    bounds = Bounds(
+         min_replicas=int(b.get("min_replicas", 1)),
+         max_replicas=int(b.get("max_replicas", 10)),
+     )
++    if not 1 <= bounds.min_replicas <= bounds.max_replicas:
++        raise ValueError("invalid project replica bounds")
++    return bounds
+ 
+ 
+ def _run_loop(
+--- a/agent/src/orchestration_agent/metrics_client.py
++++ b/agent/src/orchestration_agent/metrics_client.py
+@@ -39,16 +39,21 @@
+             log.warning("prometheus query failed: %s", e)
+             return None
+ 
+-        if data.get("status") != "success":
++        if not isinstance(data, dict) or data.get("status") != "success":
+             log.warning("prometheus error: %s", data)
+             return None
+ 
+-        result = data["data"].get("result", [])
++        payload = data.get("data")
++        if not isinstance(payload, dict) or not isinstance(payload.get("result"), list):
++            log.warning("malformed Prometheus vector")
++            return None
++        result = payload["result"]
+         if not result:
+             return None
+         try:
+             value = float(result[0]["value"][1])
+-        except (KeyError, IndexError, ValueError):
++        except (KeyError, IndexError, TypeError, ValueError):
++            log.warning("malformed Prometheus sample")
+             return None
+         if math.isnan(value) or math.isinf(value):
+             return None
+--- a/agent/src/orchestration_agent/predictive_engine.py
++++ b/agent/src/orchestration_agent/predictive_engine.py
+@@ -60,7 +60,7 @@
+ 
+ def load_model(path: Path) -> PredictiveModel:
+     data = json.loads(path.read_text(encoding="utf-8"))
+-    return PredictiveModel(
++    model = PredictiveModel(
+         feature_names=list(data["feature_names"]),
+         feature_mean={k: float(v) for k, v in data["feature_mean"].items()},
+         feature_scale={k: float(v) for k, v in data["feature_scale"].items()},
+@@ -81,6 +81,13 @@
+         ),
+         forecast_source=str(data.get("forecast_source", "ridge")),
+     )
++    if not math.isfinite(model.capacity_rps_per_pod) or model.capacity_rps_per_pod <= 0:
++        raise ValueError("capacity must be finite and positive")
++    if not all(math.isfinite(v) for v in (model.intercept, *model.coefficients.values())):
++        raise ValueError("nonfinite model parameter")
++    if model.forecast_source not in {"ridge", "persistence"}:
++        raise ValueError("unknown forecast source")
++    return model
+ 
+ 
+ def _or(value: Optional[float], fallback: float) -> float:
+@@ -93,12 +100,16 @@
+         scale = model.feature_scale.get(name, 1.0) or 1.0
+         z = (features.get(name, 0.0) - model.feature_mean.get(name, 0.0)) / scale
+         y += model.coefficients.get(name, 0.0) * z
++    if not math.isfinite(y):
++        raise ValueError("nonfinite forecast")
+     return max(0.0, y)
+ 
+ 
+ def _forecast_total_rps(model: PredictiveModel, features: dict[str, float], total_rps: float) -> float:
+     if model.forecast_source == "persistence":
+         return max(0.0, total_rps)
++    if model.forecast_source != "ridge":
++        raise ValueError("unknown forecast source")
+     return _predict(model, features)
+ 
+ 

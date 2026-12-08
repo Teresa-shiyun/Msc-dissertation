@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-07-10T06:00:26Z",
+  "finalized_at": "2026-07-10T06:07:34Z",
+  "sub_test_a": {
+    "sub_test": "A_healthy_scale_up_down",
+    "arm_applied": "h50",
+    "min_replicas_observed": 1,
+    "max_replicas_observed": 6,
+    "distinct_uids_observed": 6,
+    "check_validity_ok": true,
+    "violations": [],
+    "expected": "ok=True, violations=[] (real scaling must not be misread as a restart)",
+    "PASS_EXPECTATION_MET": true
+  },
+  "sub_test_b": {
+    "sub_test": "B_injected_real_restart",
+    "note": "First attempt used `kubectl exec -- kill 1` / os.kill(1, SIGKILL) from INSIDE the container's own PID namespace, which Linux silently ignores for a namespaced PID 1 unless the process installs a handler (impossible for SIGKILL). Verified via /proc/1 still present immediately after. Second attempt used `docker exec <node> crictl stop <containerID>` -- issued from the node's containerd, OUTSIDE the pod's PID namespace -- which is a legitimate real crash-equivalent and DID trigger a genuine kubelet restart.",
+    "target_pod_name": "workload-cloud-6f545f89ff-2rjt9",
+    "target_pod_uid": "2aecd4e0-94c1-4a03-99d8-d64da541e2aa",
+    "injection_method": "docker exec <node> crictl stop <containerID> (from outside the pod PID namespace)",
+    "check_validity_ok": false,
+    "violations": [
+      {
+        "role": "workload",
+        "uid": "2aecd4e0-94c1-4a03-99d8-d64da541e2aa",
+        "name": "workload-cloud-6f545f89ff-2rjt9",
+        "pre_existing": true,
+        "old_restart_count": 1,
+        "new_restart_count": 2,
+        "first_seen_ts": 1783663624.4949248,
+        "violation_ts": 1783663630.7158172
+      }
+    ],
+    "expected": "ok=False, exactly one violation for the killed pod's UID",
+    "FAIL_DETECTION_EXPECTATION_MET": true
+  },
+  "overall_smoke_test_passed": true
+}

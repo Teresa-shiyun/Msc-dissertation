@@ -1,0 +1,27 @@
+{
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "package_versions": {
+    "pytest": "9.1.1",
+    "PyYAML": "6.0.3",
+    "requests": "2.33.1",
+    "kubernetes": "NOT_INSTALLED",
+    "pandas": "3.0.2",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1"
+  },
+  "execution_started_utc": "2026-11-05T11:32:39.412728+00:00",
+  "execution_started_asia_shanghai": "2026-11-05T19:32:39.412728+08:00",
+  "kubernetes_sdk_testing": "Explicit boundary mocks; real package unavailable",
+  "execution": {
+    "evidence_class": "NEW_RETROSPECTIVE_RESUBMISSION_VALIDATION",
+    "pytest_exit_code": 1,
+    "completed_at_utc": "2026-11-05T11:32:44.190714+00:00",
+    "environment_overrides": {
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUTF8": "1"
+    },
+    "actual_execution": "pytest executed as subprocess; offline_validate.validate called directly by this runner"
+  }
+}
